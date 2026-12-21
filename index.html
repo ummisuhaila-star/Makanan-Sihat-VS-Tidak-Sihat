@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Makanan Sihat dan Tidak Sihat</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff9ed;
+  color: #365343;
+}
+
+header {
+  background: #dff2dc;
+  padding: 18px;
+  text-align: center;
+}
+
+header h2 {
+  margin: 0;
+  color: #34734c;
+}
+
+.hero {
+  padding: 55px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #ffedb6, #dff4e1);
+}
+
+.hero h1 {
+  font-size: 38px;
+  color: #34734c;
+  line-height: 1.2;
+}
+
+.hero p {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.mascot {
+  font-size: 85px;
+  margin: 15px;
+}
+
+button {
+  background: #55a66c;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 14px 23px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 6px;
+}
+
+button:hover {
+  background: #34734c;
+}
+
+section {
+  padding: 35px 20px;
+  max-width: 950px;
+  margin: auto;
+  text-align: center;
+}
+
+h2 {
+  color: #34734c;
+  font-size: 27px;
+}
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.food-card {
+  background: white;
+  padding: 20px 10px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px #00000010;
+}
+
+.food-card span {
+  font-size: 48px;
+}
+
+.food-card h3 {
+  font-size: 17px;
+}
+
+.game {
+  background: #fff0c8;
+  border-radius: 22px;
+  padding: 25px 15px;
+}
+
+#foodQuestion {
+  font-size: 75px;
+  margin: 15px;
+}
+
+#foodName {
+  font-size: 23px;
+  font-weight: bold;
+}
+
+#feedback {
+  font-size: 18px;
+  font-weight: bold;
+  min-height: 45px;
+}
+
+.parent {
+  background: #e4f2e2;
+  border-radius: 20px;
+  padding: 25px;
+  line-height: 1.8;
+  text-align: left;
+}
+
+footer {
+  background: #dff2dc;
+  text-align: center;
+  padding: 25px;
+  margin-top: 35px;
+}
+
+@media(max-width:600px) {
+  .food-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>🍉 Misi Makanan Sihat</h2>
+</header>
+
+<div class="hero">
+
+  <div class="mascot">🧒🏻🍉🥕</div>
+
+  <h1>Jom Kenali Makanan Sihat dan Tidak Sihat!</h1>
+
+  <p>
+    Hai adik-adik! 👋<br>
+    Mari belajar mengenali makanan yang baik
+    untuk kesihatan badan kita.
+    Ajak ibu dan ayah bermain bersama!
+  </p>
+
+  <button onclick="startGame()">
+    🎮 Mula Bermain
+  </button>
+
+  <button onclick="speak('Hai adik-adik! Selamat datang. Jom belajar mengenali makanan sihat bersama!')">
+    🔊 Dengar Cerita
+  </button>
+
+</div>
+
+<section>
+  <h2>🌈 Kenali Makanan Kita</h2>
+  <p>Mari kenali lapan jenis makanan!</p>
+
+  <div class="food-grid">
+
+    <div class="food-card">
+      <span>🍔</span>
+      <h3> Burger </h3>
+    </div>
+
+    <div class="food-card">
+      <span>🍦</span>
+      <h3>Aiskrim</h3>
+    </div>
+
+    <div class="food-card">
+      <span>🍬</span>
+      <h3>Gula-gula</h3>
+    </div>
+
+    <div class="food-card">
+      <span>🥤</span>
+      <h3>Coca-Cola</h3>
+    </div>
+
+    <div class="food-card">
+      <span>🍉</span>
+      <h3>Tembikai</h3>
+    </div>
+
+    <div class="food-card">
+      <span>🌽</span>
+      <h3>Jagung</h3>
+    </div>
+
+    <div class="food-card">
+      <span>🥕</span>
+      <h3>Lobak</h3>
+    </div>
+
+    <div class="food-card">
+      <span>🍇</span>
+      <h3>Anggur</h3>
+    </div>
+
+  </div>
+</section>
+
+<section id="gameSection">
+
+  <div class="game">
+
+    <h2>🎯 Jom Asingkan Makanan!</h2>
+
+    <p>
+      Lihat gambar makanan dan pilih kotak
+      yang betul.
+    </p>
+
+    <div id="foodQuestion">🍉</div>
+
+    <div id="foodName">Tembikai</div>
+
+    <button onclick="checkAnswer('healthy')">
+      💚 Pilihan Berkhasiat
+    </button>
+
+    <button onclick="checkAnswer('limit')">
+      🧡 Perlu Dihadkan
+    </button>
+
+    <p id="feedback">
+      Jom cuba jawab!
+    </p>
+
+    <p>
+      ⭐ Bintang: <span id="stars">0</span>
+    </p>
+
+    <button onclick="nextFood()">
+      Makanan Seterusnya ➜
+    </button>
+
+  </div>
+
+</section>
+
+<section>
+  <div class="parent">
+
+    <h2>👨‍👩‍👧 Panduan Ibu Bapa</h2>
+
+    <p>
+      Ibu bapa boleh membantu anak dengan
+      bertanya soalan mudah:
+    </p>
+
+    <ul>
+      <li>Apakah nama makanan ini?</li>
+      <li>Apakah warna makanan ini?</li>
+      <li>Mengapa kita perlu makan buah-buahan?</li>
+      <li>Mengapa kita perlu menghadkan minuman manis?</li>
+    </ul>
+
+    <p>
+      Berikan pujian kepada anak apabila mereka
+      mencuba. Jadikan aktiviti ini menyeronokkan!
+    </p>
+
+  </div>
+</section>
+
+<footer>
+  🌻 Belajar Sambil Bermain 🌻
+  <br>
+  Makanan Sihat dan Tidak Sihat
+</footer>
+
+<script>
+
+const foods = [
+  {name:"Tembikai", emoji:"🍉", answer:"healthy"},
+  {name:"Burger", emoji:"🍔", answer:"limit"},
+  {name:"Jagung", emoji:"🌽", answer:"healthy"},
+  {name:"Aiskrim", emoji:"🍦", answer:"limit"},
+  {name:"Lobak", emoji:"🥕", answer:"healthy"},
+  {name:"Gula-gula", emoji:"🍬", answer:"limit"},
+  {name:"Anggur", emoji:"🍇", answer:"healthy"},
+  {name:"Coca-Cola", emoji:"🥤", answer:"limit"}
+];
+
+let current = 0;
+let stars = 0;
+let answered = false;
+
+function speak(message) {
+  if (!window.speechSynthesis) return;
+
+  speechSynthesis.cancel();
+
+  const voice = new SpeechSynthesisUtterance(message);
+  voice.lang = "ms-MY";
+  voice.rate = 0.85;
+
+  speechSynthesis.speak(voice);
+}
+
+function showFood() {
+
+  document.getElementById("foodQuestion").textContent =
+    foods[current].emoji;
+
+  document.getElementById("foodName").textContent =
+    foods[current].name;
+
+  document.getElementById("feedback").textContent =
+    "Pilih jawapan yang betul!";
+
+  answered = false;
+}
+
+function startGame() {
+
+  document.getElementById("gameSection")
+    .scrollIntoView({behavior:"smooth"});
+
+  showFood();
+
+  speak("Mari kita bermain permainan mengasingkan makanan!");
+}
+
+function checkAnswer(choice) {
+
+  if (answered) return;
+
+  const feedback = document.getElementById("feedback");
+
+  if (choice === foods[current].answer) {
+
+    stars++;
+    document.getElementById("stars").textContent = stars;
+
+    feedback.textContent =
+      "Syabas! Jawapan adik betul! ⭐";
+
+    speak("Syabas! Pandainya adik!");
+
+    answered = true;
+
+  } else {
+
+    feedback.textContent =
+      "Tidak mengapa. Cuba sekali lagi!";
+
+    speak("Tidak mengapa. Cuba sekali lagi!");
+  }
+
+}
+
+function nextFood() {
+
+  if (!answered) {
+    speak("Cuba jawab dahulu ya!");
+    return;
+  }
+
+  current++;
+
+  if (current >= foods.length) {
+
+    document.getElementById("foodQuestion").textContent = "🏆";
+
+    document.getElementById("foodName").textContent =
+      "Tahniah Wira Makanan!";
+
+    document.getElementById("feedback").textContent =
+      "Adik berjaya mengumpul " + stars + " bintang!";
+
+    speak("Tahniah! Adik sudah selesai bermain!");
+
+    current = 0;
+    return;
+  }
+
+  showFood();
+}
+
+</script>
+
+</body>
+</html>
