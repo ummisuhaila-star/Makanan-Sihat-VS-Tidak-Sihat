@@ -1,412 +1,140 @@
-
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fef8e8">
 <title>Makanan Sihat dan Tidak Sihat</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #fff9ed;
-  color: #365343;
-}
-
-header {
-  background: #dff2dc;
-  padding: 18px;
-  text-align: center;
-}
-
-header h2 {
-  margin: 0;
-  color: #34734c;
-}
-
-.hero {
-  padding: 55px 20px;
-  text-align: center;
-  background: linear-gradient(135deg, #ffedb6, #dff4e1);
-}
-
-.hero h1 {
-  font-size: 38px;
-  color: #34734c;
-  line-height: 1.2;
-}
-
-.hero p {
-  font-size: 18px;
-  line-height: 1.7;
-}
-
-.mascot {
-  font-size: 85px;
-  margin: 15px;
-}
-
-button {
-  background: #55a66c;
-  color: white;
-  border: none;
-  border-radius: 25px;
-  padding: 14px 23px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  margin: 6px;
-}
-
-button:hover {
-  background: #34734c;
-}
-
-section {
-  padding: 35px 20px;
-  max-width: 950px;
-  margin: auto;
-  text-align: center;
-}
-
-h2 {
-  color: #34734c;
-  font-size: 27px;
-}
-
-.food-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-}
-
-.food-card {
-  background: white;
-  padding: 20px 10px;
-  border-radius: 20px;
-  box-shadow: 0 4px 12px #00000010;
-}
-
-.food-card span {
-  font-size: 48px;
-}
-
-.food-card h3 {
-  font-size: 17px;
-}
-
-.game {
-  background: #fff0c8;
-  border-radius: 22px;
-  padding: 25px 15px;
-}
-
-#foodQuestion {
-  font-size: 75px;
-  margin: 15px;
-}
-
-#foodName {
-  font-size: 23px;
-  font-weight: bold;
-}
-
-#feedback {
-  font-size: 18px;
-  font-weight: bold;
-  min-height: 45px;
-}
-
-.parent {
-  background: #e4f2e2;
-  border-radius: 20px;
-  padding: 25px;
-  line-height: 1.8;
-  text-align: left;
-}
-
-footer {
-  background: #dff2dc;
-  text-align: center;
-  padding: 25px;
-  margin-top: 35px;
-}
-
-@media(max-width:600px) {
-  .food-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .hero h1 {
-    font-size: 30px;
-  }
-}
+:root{--green:#267454;--leaf:#b6e2a7;--deep:#184c3a;--cream:#fff9eb;--sun:#ffd87e;--pink:#ffd8d2;--blue:#bde6f4;--purple:#e2d7ff;--ink:#24483b;--white:#fff;--shadow:0 6px 0 #d7dfcd,0 15px 30px #28543b12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Trebuchet MS",Arial,sans-serif}button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:4px solid #966a04;outline-offset:4px}button:disabled{cursor:default;opacity:.68}a{color:var(--green)}button{touch-action:manipulation}h1,h2,h3,p{margin-top:0}p{line-height:1.55}h1{font-size:clamp(2.15rem,6vw,4rem);line-height:1.06;letter-spacing:-.035em;margin-bottom:16px}h2{font-size:clamp(1.65rem,4vw,2.5rem);letter-spacing:-.02em;margin-bottom:12px}h3{font-size:1.17rem;margin-bottom:6px}
+header{position:sticky;top:0;z-index:10;background:#fffdf7f5;border-bottom:1px solid #eae9d8}.nav{max-width:1120px;margin:auto;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 20px}.brand{background:none;border:0;color:var(--deep);font-weight:900;font-size:1rem;text-align:left;display:flex;align-items:center;gap:9px}.brand-mark{font-size:2rem}.navlinks{display:flex;align-items:center;gap:8px}.pill,.button{border:0;border-radius:18px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;text-decoration:none;min-height:48px;transition:transform .15s}.pill{background:#edf4df;color:var(--deep);padding:8px 12px;min-height:42px}.button{background:var(--green);color:white;box-shadow:0 5px 0 #18543a}.button.secondary{background:white;color:var(--deep);border:2px solid #f1e8d0;box-shadow:0 4px 0 #e1d6b8}.button.sun{background:#fbd471;color:#654611;box-shadow:0 4px 0 #d9a744}.button:hover,.pill:hover,.module:hover,.food:hover{transform:translateY(-2px)}.button:active{transform:translateY(3px);box-shadow:none}
+.star-counter{background:#fff0b3;color:#634710;border-radius:99px;padding:10px 12px;font-weight:900;white-space:nowrap;font-size:.9rem}
+main{max-width:1120px;margin:auto;padding:24px 18px 45px}.view{display:none;animation:appear .3s ease}.view.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:25px;padding:clamp(22px,4vw,46px);border-radius:36px;background:linear-gradient(135deg,#fff0ad 0%,#ecf7cc 50%,#d2f0e4 100%);border:3px solid white;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero-copy{position:relative;z-index:2}.kicker{display:inline-block;border:2px solid #fff;background:#ffffff9f;padding:6px 12px;border-radius:99px;font-size:.84rem;font-weight:bold;margin-bottom:18px}.hero h1 span{color:#267454}.hero p{font-size:1.12rem;max-width:35rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.scene{position:relative;min-height:305px;display:flex;align-items:center;justify-content:center}.sunshine{position:absolute;width:92px;height:92px;background:#ffda73;border-radius:50%;right:7%;top:1%;box-shadow:0 0 0 13px #ffda7340}.cloud{position:absolute;color:#fff;font-size:5.5rem;line-height:1;top:1%;left:1%}.hill{position:absolute;bottom:2%;left:2%;right:2%;height:30%;border-radius:60% 60% 30% 30%;background:#a8d79c}.mascot{position:relative;z-index:1;width:215px;height:215px;border-radius:45%;display:grid;place-items:center;background:#fff9e8;border:7px solid #fff;box-shadow:0 12px 0 #568e6630;animation:bob 3s ease-in-out infinite}.mascot .face{font-size:7rem;line-height:1}.mascot .face-detail{position:absolute;font-size:1.5rem;bottom:29px;letter-spacing:7px}.bubble{position:absolute;z-index:2;background:#fff;border:3px solid #f5e3ac;border-radius:18px;padding:9px 12px;font-weight:900;box-shadow:0 4px 0 #c3d2a150;top:8%;left:0;transform:rotate(-5deg)}.food-float{position:absolute;z-index:2;background:#fff;color:#222;border:4px solid #fff;border-radius:26px;font-size:3.3rem;line-height:1;padding:12px;box-shadow:0 7px 0 #9aba9560}.float1{bottom:8%;left:0;transform:rotate(-9deg)}.float2{top:18%;right:0;transform:rotate(8deg)}.float3{bottom:3%;right:3%;transform:rotate(10deg)}
+@keyframes bob{50%{transform:translateY(-9px)}}.module-head{margin:38px 0 17px}.module-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.module{border:3px solid #fff;border-radius:25px;padding:20px;text-align:left;color:var(--deep);box-shadow:var(--shadow);transition:transform .18s;min-height:170px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}.module .art{font-size:3.4rem;line-height:1.15;margin-bottom:13px}.module strong{font-size:1.25rem}.module small{display:block;font-size:.9rem;line-height:1.35;margin-top:7px;color:#345245}.module .go{align-self:end;font-size:1.4rem;font-weight:900;margin-top:5px}.green{background:#d5efc6}.yellow{background:#ffedbc}.peach{background:#ffddd1}.blue{background:#d5eef8}.purple{background:#e9defa}.pink{background:#ffe0e9}
+.panel{background:white;border:3px solid #fff;border-radius:28px;box-shadow:var(--shadow);padding:clamp(18px,3.7vw,35px)}.back{margin-bottom:20px}.heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 20px}.heading h2{margin:0}.heading p{flex-basis:100%;margin:0;color:#446253}.heading .art{font-size:2.55rem}.food-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.food{border:2px solid #e3ead8;background:#f6f9ee;border-radius:23px;padding:18px 9px;color:var(--ink);font-weight:900;display:grid;gap:9px;text-align:center;justify-items:center;transition:transform .15s;min-height:147px}.food:nth-child(even){background:#fff5dd}.food .emoji{font-size:3.5rem;line-height:1.25}.food span:last-child{font-size:1rem}.detail{margin-top:20px;padding:21px;border-radius:22px;background:#e4f1dc;display:grid;grid-template-columns:auto 1fr auto;gap:15px;align-items:center}.detail .big{font-size:3.6rem}.detail p{margin:0}
+.game-progress{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:900;margin-bottom:12px}.track{height:12px;background:#e9eddc;border-radius:99px;overflow:hidden;margin-bottom:18px}.track span{display:block;height:100%;background:#6bb47b;border-radius:99px;transition:width .3s}.game-stage{text-align:center;background:#fff5d8;border:2px dashed #e6d498;border-radius:24px;padding:20px;position:relative}.game-food{font-size:clamp(4.7rem,13vw,7.3rem);display:inline-block;line-height:1.25;cursor:grab;user-select:none}.game-food.pop{animation:pop .45s ease}@keyframes pop{50%{transform:scale(1.16) rotate(-7deg)}}.game-name{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:900;margin:4px 0 5px}.bins{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.bin{min-height:125px;border:3px dashed #75b783;background:#e1f4d7;border-radius:23px;text-align:center;padding:15px 10px;color:#185a38;font-weight:900;font-size:clamp(1rem,2.2vw,1.3rem);display:grid;place-items:center;gap:5px}.bin.limit{background:#ffe2d8;border-color:#e9ae8c;color:#774b28}.bin .binicon{font-size:2.5rem}.bin.good{border-style:solid;box-shadow:0 0 0 4px #8acd8540}.feedback{font-size:1.05rem;font-weight:900;text-align:center;line-height:1.45;min-height:48px;padding:10px;background:#f6f8ef;border-radius:16px}.nextrow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:15px}.mini{font-size:.85rem;color:#547060}
+.effect-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.effect-choice{border:0;border-radius:23px;padding:20px;font-size:1.1rem;font-weight:900;color:var(--deep);text-align:center;min-height:130px}.effect-choice .art{display:block;font-size:3rem;margin-bottom:10px}.effect-stage{background:#f6faed;border-radius:26px;text-align:center;padding:25px;margin-top:18px;min-height:250px;display:grid;align-content:center;justify-items:center;gap:8px}.effect-stage .big{font-size:5rem;line-height:1.15}.effect-stage p{max-width:35rem;margin:0}.bounce{animation:pop .65s ease 2}.shake{animation:wobble .6s ease 2}@keyframes wobble{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.pyramid-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:center}.pyramid{text-align:center;background:#fffcf0;border-radius:24px;padding:24px 8px}.tier{display:block;margin:5px auto;border:3px solid white;border-radius:15px;color:#263f35;box-shadow:0 4px 0 #00000012;font-weight:900;padding:9px 5px;min-height:60px;line-height:1.2}.tier span{display:block;font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:4px}.tier.t4{width:40%;background:#ffc7d2}.tier.t3{width:62%;background:#ffd8a8}.tier.t2{width:81%;background:#ffe99d}.tier.t1{width:100%;background:#c5e8a6}.tier.selected{outline:3px solid #326941;outline-offset:1px}.pyramid-note{min-height:205px;background:#e9f3dd;border-radius:23px;padding:22px;display:grid;align-content:center;gap:8px}.pyramid-note .big{font-size:2.8rem;line-height:1.2}.pyramid-note p{margin:0}.water{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:16px;font-weight:900}.water button{border:0;color:#25546c;background:#d7f3ff;border-radius:16px;padding:10px 14px;font-weight:900}
+.quiz-stage{text-align:center;background:#f8f3ff;border-radius:24px;padding:24px}.quiz-stage .big{font-size:4.5rem}.quiz-stage h3{font-size:clamp(1.2rem,3vw,1.65rem)}.quiz-options{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:19px 0}.quiz-choice{border:2px solid #e5decf;background:#fff;border-radius:18px;padding:17px 10px;color:var(--deep);font-weight:900;font-size:1.08rem;min-height:70px}.quiz-choice.correct{background:#dff4d7;border-color:#78b77c}
+.parent-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.family-card{border:2px solid #e4ebda;background:#f8faef;border-radius:20px;padding:20px}.family-card h3{display:flex;align-items:center;gap:8px}.family-card p:last-child{margin-bottom:0}.checklist label{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid #dfe6d2;cursor:pointer}.checklist label:last-child{border-bottom:none}.checklist input{width:22px;height:22px;accent-color:var(--green);flex:none}.notice{background:#fff4d7;padding:17px 19px;border-radius:18px;margin-top:19px;line-height:1.55}.finish{font-size:1.4rem}.hidden{display:none!important}footer{text-align:center;padding:22px 16px 32px;color:#557261;font-size:.9rem}
+@media(max-width:720px){.hero{grid-template-columns:1fr;gap:6px}.scene{min-height:255px}.mascot{width:176px;height:176px}.mascot .face{font-size:5.9rem}.mascot .face-detail{bottom:21px}.food-float{font-size:2.6rem;padding:9px}.module-grid{grid-template-columns:repeat(2,1fr);gap:12px}.module{min-height:158px;padding:15px}.module .art{font-size:2.9rem}.food-grid{grid-template-columns:repeat(2,1fr)}.detail{grid-template-columns:auto 1fr}.detail button{grid-column:1/-1}.pyramid-wrap,.parent-grid{grid-template-columns:1fr}.nav{padding:8px 12px}.nav .brand{font-size:.82rem}.nav .brand-mark{font-size:1.6rem}.navlinks{gap:5px}.navlinks .pill{padding:8px;font-size:.82rem}.star-counter{font-size:.78rem;padding:9px}.panel{padding:17px}.effect-grid{gap:9px}.effect-choice{padding:14px 7px;font-size:.96rem}}@media(max-width:360px){main{padding:15px 10px}.module{padding:12px}.module strong{font-size:1.05rem}.module small{font-size:.83rem}.brand span:last-child{max-width:80px}.hero{padding:18px}.scene{min-height:230px}.bin{font-size:.9rem}.quiz-options{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <h2>🍉 Misi Makanan Sihat</h2>
-</header>
-
-<div class="hero">
-
-  <div class="mascot">🧒🏻🍉🥕</div>
-
-  <h1>Jom Kenali Makanan Sihat dan Tidak Sihat!</h1>
-
-  <p>
-    Hai adik-adik! 👋<br>
-    Mari belajar mengenali makanan yang baik
-    untuk kesihatan badan kita.
-    Ajak ibu dan ayah bermain bersama!
-  </p>
-
-  <button onclick="startGame()">
-    🎮 Mula Bermain
-  </button>
-
-  <button onclick="speak('Hai adik-adik! Selamat datang. Jom belajar mengenali makanan sihat bersama!')">
-    🔊 Dengar Cerita
-  </button>
-
-</div>
-
-<section>
-  <h2>🌈 Kenali Makanan Kita</h2>
-  <p>Mari kenali lapan jenis makanan!</p>
-
-  <div class="food-grid">
-
-    <div class="food-card">
-      <span>🍔</span>
-      <h3> Burger </h3>
-    </div>
-
-    <div class="food-card">
-      <span>🍦</span>
-      <h3>Aiskrim</h3>
-    </div>
-
-    <div class="food-card">
-      <span>🍬</span>
-      <h3>Gula-gula</h3>
-    </div>
-
-    <div class="food-card">
-      <span>🥤</span>
-      <h3>Coca-Cola</h3>
-    </div>
-
-    <div class="food-card">
-      <span>🍉</span>
-      <h3>Tembikai</h3>
-    </div>
-
-    <div class="food-card">
-      <span>🌽</span>
-      <h3>Jagung</h3>
-    </div>
-
-    <div class="food-card">
-      <span>🥕</span>
-      <h3>Lobak</h3>
-    </div>
-
-    <div class="food-card">
-      <span>🍇</span>
-      <h3>Anggur</h3>
-    </div>
-
-  </div>
+<header><nav class="nav" aria-label="Navigasi utama"><button class="brand" onclick="show('home')"><span class="brand-mark">🍉</span><span>Misi Makanan Sihat</span></button><div class="navlinks"><button class="pill" onclick="show('home')">🏠 Utama</button><button class="pill" id="soundToggle" aria-pressed="true" onclick="toggleSound()">🔊</button><span class="star-counter" aria-live="polite">⭐ <span id="allStars">0</span></span></div></nav></header>
+<main>
+<section class="view active" id="home">
+ <div class="hero"><div class="hero-copy"><span class="kicker">🌈 Belajar bersama keluarga</span><h1>Makanan Sihat<br>dan Tidak Sihat</h1><p>Hai, kawan-kawan! Saya <b>Wira Tembikai</b>. Mari bermain, meneroka makanan dan belajar pilihan yang membantu badan kita membesar.</p><div class="actions"><button class="button" onclick="show('learn')">Mula belajar ➜</button><button class="button secondary" onclick="playIntro()">🔊 Dengar cerita</button></div></div><div class="scene" aria-hidden="true"><div class="cloud">☁</div><div class="sunshine"></div><div class="hill"></div><div class="mascot"><div class="face">🍉</div><div class="face-detail">• ◡ •</div></div><div class="bubble">Hai! 👋</div><div class="food-float float1">🥕</div><div class="food-float float2">🌽</div><div class="food-float float3">🍇</div></div></div>
+ <div class="module-head"><h2>Pilih misi kamu!</h2><p>Sentuh mana-mana aktiviti untuk bermula.</p></div>
+ <div class="module-grid">
+  <button class="module green" onclick="show('learn')"><span class="art">🍎🍇</span><span><strong>Kenali makanan</strong><small>Dengar nama dan fakta 8 makanan.</small></span><span class="go">➜</span></button>
+  <button class="module yellow" onclick="show('sort')"><span class="art">📦🍉</span><span><strong>Asingkan makanan</strong><small>Masukkan makanan ke kotak yang betul.</small></span><span class="go">➜</span></button>
+  <button class="module peach" onclick="show('effects')"><span class="art">🦷⚡</span><span><strong>Kesan makanan</strong><small>Lihat apa yang berlaku pada badan.</small></span><span class="go">➜</span></button>
+  <button class="module blue" onclick="show('pyramid')"><span class="art">🧩🥦</span><span><strong>Piramid makanan</strong><small>Teroka kumpulan makanan satu demi satu.</small></span><span class="go">➜</span></button>
+  <button class="module purple" onclick="show('quiz')"><span class="art">🏆⭐</span><span><strong>Kuiz wira</strong><small>Jawab soalan dan kumpul bintang.</small></span><span class="go">➜</span></button>
+  <button class="module pink" onclick="show('parents')"><span class="art">👨‍👩‍👧</span><span><strong>Aktiviti keluarga</strong><small>Belajar dengan ibu bapa dan kotak BBM.</small></span><span class="go">➜</span></button>
+ </div>
 </section>
-
-<section id="gameSection">
-
-  <div class="game">
-
-    <h2>🎯 Jom Asingkan Makanan!</h2>
-
-    <p>
-      Lihat gambar makanan dan pilih kotak
-      yang betul.
-    </p>
-
-    <div id="foodQuestion">🍉</div>
-
-    <div id="foodName">Tembikai</div>
-
-    <button onclick="checkAnswer('healthy')">
-      💚 Pilihan Berkhasiat
-    </button>
-
-    <button onclick="checkAnswer('limit')">
-      🧡 Perlu Dihadkan
-    </button>
-
-    <p id="feedback">
-      Jom cuba jawab!
-    </p>
-
-    <p>
-      ⭐ Bintang: <span id="stars">0</span>
-    </p>
-
-    <button onclick="nextFood()">
-      Makanan Seterusnya ➜
-    </button>
-
-  </div>
-
+<section class="view" id="learn">
+ <button class="pill back" onclick="show('home')">← Utama</button>
+ <div class="panel"><div class="heading"><span class="art">🍎</span><h2>Kenali makanan</h2><p>Tekan satu gambar untuk mendengar nama dan mengenalinya.</p></div><div class="food-grid" id="foodGrid"></div><div class="detail" id="foodDetail" aria-live="polite"><div class="big" id="detailEmoji">🍉</div><div><h3 id="detailName">Tembikai</h3><p id="detailText">Tembikai ialah buah yang berair dan menyegarkan.</p></div><button class="button secondary" onclick="readFood()">🔊 Dengar</button></div><div class="nextrow"><button class="button" onclick="show('sort')">Jom asingkan makanan ➜</button></div></div>
 </section>
-
-<section>
-  <div class="parent">
-
-    <h2>👨‍👩‍👧 Panduan Ibu Bapa</h2>
-
-    <p>
-      Ibu bapa boleh membantu anak dengan
-      bertanya soalan mudah:
-    </p>
-
-    <ul>
-      <li>Apakah nama makanan ini?</li>
-      <li>Apakah warna makanan ini?</li>
-      <li>Mengapa kita perlu makan buah-buahan?</li>
-      <li>Mengapa kita perlu menghadkan minuman manis?</li>
-    </ul>
-
-    <p>
-      Berikan pujian kepada anak apabila mereka
-      mencuba. Jadikan aktiviti ini menyeronokkan!
-    </p>
-
-  </div>
+<section class="view" id="sort">
+ <button class="pill back" onclick="show('home')">← Utama</button>
+ <div class="panel"><div class="heading"><span class="art">📦</span><h2>Masuk kotak mana?</h2><p>Sentuh salah satu kotak. Kamu juga boleh seret gambar menggunakan tetikus.</p></div>
+ <div class="game-progress"><span id="sortCount">Makanan 1 daripada 8</span><span>⭐ <span id="sortStars">0</span>/8</span></div><div class="track"><span id="sortTrack" style="width:0%"></span></div>
+ <div class="game-stage"><div class="game-food" id="sortFood" draggable="true" role="img" aria-label="Gambar makanan">🍉</div><div class="game-name" id="sortName">Tembikai</div><button class="pill" id="sortListen" onclick="say(order[sortIndex].name)">🔊 Dengar nama</button></div>
+ <div class="bins" id="bins"><button class="bin" id="goodBin" onclick="sortAnswer('healthy')" ondragover="event.preventDefault()" ondrop="dropFood(event,'healthy')"><span class="binicon">🟩</span><span>Makanan sihat</span><span class="mini">Pilihan berkhasiat</span></button><button class="bin limit" id="limitBin" onclick="sortAnswer('limit')" ondragover="event.preventDefault()" ondrop="dropFood(event,'limit')"><span class="binicon">🟧</span><span>Makanan kurang sihat</span><span class="mini">Ambil sekali-sekala</span></button></div>
+ <div class="feedback" id="sortFeedback" role="status">Pilih kotak yang sesuai.</div><div class="nextrow"><button class="button hidden" id="sortNext" onclick="nextSort()">Seterusnya ➜</button><button class="button secondary" onclick="resetSort()">↻ Main semula</button></div></div>
 </section>
-
-<footer>
-  🌻 Belajar Sambil Bermain 🌻
-  <br>
-  Makanan Sihat dan Tidak Sihat
-</footer>
-
+<section class="view" id="effects">
+ <button class="pill back" onclick="show('home')">← Utama</button>
+ <div class="panel"><div class="heading"><span class="art">💪</span><h2>Kenali kesan makanan</h2><p>Tekan pilihan untuk melihat animasi dan mendengar penjelasan.</p></div><div class="effect-grid"><button class="effect-choice green" onclick="showEffect('energy')"><span class="art">🍉🌽🥕</span>Pelbagai makanan berkhasiat</button><button class="effect-choice peach" onclick="showEffect('teeth')"><span class="art">🍬🥤🍦</span>Minuman dan makanan manis dengan kerap</button></div><div class="effect-stage" id="effectStage" aria-live="polite"><div class="big" id="effectArt">🧒</div><h3 id="effectTitle">Mari lihat kesannya!</h3><p id="effectText">Pilih satu gambar di atas. Ibu bapa boleh membaca bersama anak.</p><button class="button secondary" onclick="say(document.getElementById('effectText').textContent)">🔊 Dengar</button></div><div class="notice">Makanan bukan musuh. Kita boleh menikmati pelbagai makanan. Untuk kesihatan gigi, minum air kosong dan jaga kebersihan gigi.</div></div>
+</section>
+<section class="view" id="pyramid">
+ <button class="pill back" onclick="show('home')">← Utama</button>
+ <div class="panel"><div class="heading"><span class="art">🌾</span><h2>Piramid makanan</h2><p>Sentuh setiap aras untuk mengetahui kumpulan makanan.</p></div><div class="pyramid-wrap"><div class="pyramid"><button class="tier t4" onclick="pyramid(3)" id="tier3"><span>🧂🍬</span>Gula, garam, minyak dan lemak</button><button class="tier t3" onclick="pyramid(2)" id="tier2"><span>🥛🐟🥚</span>Protein dan susu</button><button class="tier t2" onclick="pyramid(1)" id="tier1"><span>🍚🌽🍞</span>Bijirin dan ubi</button><button class="tier t1 selected" onclick="pyramid(0)" id="tier0"><span>🥕🥦🍉🍇</span>Sayur dan buah</button><div class="water"><button onclick="say('Air kosong membantu badan kekal terhidrat. Ingat minum air apabila dahaga.')">💧 Air kosong</button></div></div><div class="pyramid-note"><span class="big" id="pyramidArt">🥬🍉</span><h3 id="pyramidTitle">Sayur-sayuran dan buah-buahan</h3><p id="pyramidText">Makan pelbagai warna buah dan sayur. Ia membekalkan vitamin dan serat.</p><button class="button secondary" onclick="say(document.getElementById('pyramidText').textContent)">🔊 Dengar</button></div></div><p class="mini" style="margin-top:20px">Ilustrasi kumpulan makanan yang dipermudah daripada <a href="https://infosihat.moh.gov.my/images/media_sihat/garis_panduan/pdf/Modul%20HePiLI%20Prasekolah%20dan%20Tabika.pdf" target="_blank" rel="noopener">Modul HePiLI Prasekolah dan Tabika, Kementerian Kesihatan Malaysia</a>. Ini bahan pengenalan kumpulan makanan, bukan panduan jumlah sajian untuk umur 4–6 tahun.</p></div>
+</section>
+<section class="view" id="quiz">
+ <button class="pill back" onclick="show('home')">← Utama</button>
+ <div class="panel"><div class="heading"><span class="art">🏆</span><h2>Kuiz wira makanan</h2><p>Jawab empat soalan. Cuba lagi jika belum tepat!</p></div><div class="game-progress"><span id="quizCount">Soalan 1 daripada 4</span><span>⭐ <span id="quizStars">0</span>/4</span></div><div class="track"><span id="quizTrack" style="width:0%"></span></div><div class="quiz-stage"><div class="big" id="quizArt">💧</div><h3 id="quizQuestion"></h3><button class="pill" id="quizListen" onclick="say(questions[qIndex].question)">🔊 Dengar soalan</button><div class="quiz-options" id="quizOptions"></div></div><div class="feedback" id="quizFeedback" role="status">Pilih satu jawapan.</div><div class="nextrow"><button class="button hidden" id="quizNext" onclick="nextQuiz()">Seterusnya ➜</button><button class="button secondary" onclick="resetQuiz()">↻ Cuba lagi</button></div></div>
+</section>
+<section class="view" id="parents">
+ <button class="pill back" onclick="show('home')">← Utama</button>
+ <div class="panel"><div class="heading"><span class="art">👨‍👩‍👧</span><h2>Sudut ibu bapa</h2><p>Cadangan sesi pembelajaran 10–15 minit bersama anak berumur 4–6 tahun.</p></div>
+ <div class="parent-grid"><div class="family-card"><h3>🎯 Objektif pembelajaran</h3><p>Anak dapat menamakan makanan, mengelaskan pilihan makanan, menerangkan satu kesan pemakanan dan mengenali kumpulan makanan dengan bimbingan.</p></div><div class="family-card"><h3>🗣️ Bercakap dan mendengar</h3><p>Tanya “Apakah nama makanan ini?”, “Apa warnanya?” dan “Mengapa kamu memilih kotak itu?”. Berikan masa kepada anak untuk menjawab.</p></div><div class="family-card"><h3>📦 Hubungkan dengan kotak BBM</h3><p>Selepas permainan digital, gunakan gambar atau replika lapan makanan pada kotak fizikal. Minta anak mengasingkannya dan tunjukkan kumpulan pada piramid.</p></div><div class="family-card"><h3>🍽️ Misi di rumah</h3><p>Cari buah, sayur atau bijirin di dapur bersama anak. Bincang warna, bentuk dan cara keluarga menikmati makanan yang pelbagai.</p></div></div>
+ <div class="family-card checklist" style="margin-top:18px"><h3>✅ Senarai semak pemerhatian ibu bapa</h3><p>Tandakan apabila aktiviti telah dilakukan bersama. Tiada nama atau data anak dihantar ke pelayan.</p><label><input type="checkbox" data-task="name">Anak menyebut nama beberapa makanan.</label><label><input type="checkbox" data-task="sort">Anak mencuba permainan dan mengelaskan makanan pada kotak BBM.</label><label><input type="checkbox" data-task="effect">Anak menyebut satu kesan berkaitan pemakanan.</label><label><input type="checkbox" data-task="pyramid">Anak meneroka aras piramid bersama ibu bapa.</label><label><input type="checkbox" data-task="family">Ibu bapa dan anak menyelesaikan misi di rumah.</label><p id="parentProgress" style="margin-top:12px;font-weight:bold">0 daripada 5 selesai.</p></div>
+ <div class="notice"><b>Pendekatan positif:</b> Jangan paksa anak makan atau mengaitkan makanan dengan berat badan. Pujian diberikan untuk usaha dan pembelajaran. Untuk burger, kandungan dan kaedah penyediaan menentukan khasiat; permainan ini menggambarkan burger makanan segera biasa.</div><div class="nextrow"><button class="button secondary" onclick="resetProgress()">Padam kemajuan pada peranti ini</button></div></div>
+</section>
+</main>
+<footer>🌱 Belajar, bermain dan meneroka bersama keluarga.<br><small>Makanan Sihat dan Tidak Sihat · Pembelajaran awal kanak-kanak 4–6 tahun</small></footer>
 <script>
-
-const foods = [
-  {name:"Tembikai", emoji:"🍉", answer:"healthy"},
-  {name:"Burger", emoji:"🍔", answer:"limit"},
-  {name:"Jagung", emoji:"🌽", answer:"healthy"},
-  {name:"Aiskrim", emoji:"🍦", answer:"limit"},
-  {name:"Lobak", emoji:"🥕", answer:"healthy"},
-  {name:"Gula-gula", emoji:"🍬", answer:"limit"},
-  {name:"Anggur", emoji:"🍇", answer:"healthy"},
-  {name:"Coca-Cola", emoji:"🥤", answer:"limit"}
+"use strict";
+const foods=[
+ {id:"watermelon",name:"Tembikai",emoji:"🍉",type:"healthy",fact:"Tembikai ialah buah yang berair dan menyegarkan."},
+ {id:"corn",name:"Jagung",emoji:"🌽",type:"healthy",fact:"Jagung ialah bijirin yang membekalkan tenaga kepada badan."},
+ {id:"carrot",name:"Lobak merah",emoji:"🥕",type:"healthy",fact:"Lobak merah mengandungi zat yang membantu menjaga kesihatan mata."},
+ {id:"grape",name:"Anggur",emoji:"🍇",type:"healthy",fact:"Anggur ialah buah yang mengandungi vitamin dan serat. Ibu bapa perlu menyediakan anggur dengan selamat untuk anak kecil."},
+ {id:"burger",name:"Burger makanan segera",emoji:"🍔",type:"limit",fact:"Burger makanan segera biasa boleh mengandungi banyak garam dan lemak. Kandungannya bergantung pada bahan dan cara penyediaan."},
+ {id:"icecream",name:"Aiskrim",emoji:"🍦",type:"limit",fact:"Aiskrim biasanya mengandungi gula. Kita boleh menikmatinya sekali-sekala."},
+ {id:"candy",name:"Gula-gula",emoji:"🍬",type:"limit",fact:"Gula-gula biasanya mengandungi banyak gula. Jika dimakan dengan kerap, risiko gigi berlubang meningkat."},
+ {id:"cola",name:"Coca-Cola",emoji:"🥤",type:"limit",fact:"Minuman kola bergula mengandungi gula tambahan. Air kosong ialah pilihan minuman harian yang baik."}
 ];
-
-let current = 0;
-let stars = 0;
-let answered = false;
-
-function speak(message) {
-  if (!window.speechSynthesis) return;
-
-  speechSynthesis.cancel();
-
-  const voice = new SpeechSynthesisUtterance(message);
-  voice.lang = "ms-MY";
-  voice.rate = 0.85;
-
-  speechSynthesis.speak(voice);
-}
-
-function showFood() {
-
-  document.getElementById("foodQuestion").textContent =
-    foods[current].emoji;
-
-  document.getElementById("foodName").textContent =
-    foods[current].name;
-
-  document.getElementById("feedback").textContent =
-    "Pilih jawapan yang betul!";
-
-  answered = false;
-}
-
-function startGame() {
-
-  document.getElementById("gameSection")
-    .scrollIntoView({behavior:"smooth"});
-
-  showFood();
-
-  speak("Mari kita bermain permainan mengasingkan makanan!");
-}
-
-function checkAnswer(choice) {
-
-  if (answered) return;
-
-  const feedback = document.getElementById("feedback");
-
-  if (choice === foods[current].answer) {
-
-    stars++;
-    document.getElementById("stars").textContent = stars;
-
-    feedback.textContent =
-      "Syabas! Jawapan adik betul! ⭐";
-
-    speak("Syabas! Pandainya adik!");
-
-    answered = true;
-
-  } else {
-
-    feedback.textContent =
-      "Tidak mengapa. Cuba sekali lagi!";
-
-    speak("Tidak mengapa. Cuba sekali lagi!");
-  }
-
-}
-
-function nextFood() {
-
-  if (!answered) {
-    speak("Cuba jawab dahulu ya!");
-    return;
-  }
-
-  current++;
-
-  if (current >= foods.length) {
-
-    document.getElementById("foodQuestion").textContent = "🏆";
-
-    document.getElementById("foodName").textContent =
-      "Tahniah Wira Makanan!";
-
-    document.getElementById("feedback").textContent =
-      "Adik berjaya mengumpul " + stars + " bintang!";
-
-    speak("Tahniah! Adik sudah selesai bermain!");
-
-    current = 0;
-    return;
-  }
-
-  showFood();
-}
-
+const questions=[
+ {art:"💧",question:"Apakah minuman yang sesuai diminum setiap hari?",options:["💧 Air kosong","🥤 Minuman kola bergula"],correct:0,why:"Air kosong membantu badan kekal terhidrat."},
+ {art:"🍉",question:"Yang manakah buah?",options:["🍔 Burger","🍉 Tembikai"],correct:1,why:"Tembikai ialah buah."},
+ {art:"🦷",question:"Apakah yang membantu menjaga kesihatan gigi?",options:["🪥 Berus gigi","🍬 Makan gula-gula dengan kerap"],correct:0,why:"Memberus gigi membantu menjaga kebersihan gigi."},
+ {art:"🌽",question:"Jagung berada dalam kumpulan makanan yang mana?",options:["🧂 Garam dan gula","🌾 Bijirin dan ubi"],correct:1,why:"Jagung ialah makanan daripada kumpulan bijirin."}
+];
+const pyramidData=[
+ ["🥬🍉","Sayur-sayuran dan buah-buahan","Makan pelbagai warna buah dan sayur. Ia membekalkan vitamin dan serat."],
+ ["🍚🌽🍞","Bijirin dan ubi","Nasi, roti, jagung dan ubi membekalkan tenaga untuk belajar dan bermain."],
+ ["🐟🥚🥛","Protein, susu dan produk tenusu","Ikan, telur, kekacang dan susu membekalkan zat yang membantu badan membesar."],
+ ["🧂🍬🧈","Gula, garam, minyak dan lemak","Sesetengah makanan mengandungi banyak gula, garam atau lemak. Kita boleh menikmati makanan tersebut secara sederhana."]
+];
+const effects={
+ energy:["🏃","Tenaga dan tumbesaran","Pelbagai makanan berkhasiat membantu badan mendapat tenaga dan zat untuk membesar, belajar dan bermain.","bounce"],
+ teeth:["🦷","Jaga kesihatan gigi","Mengambil makanan atau minuman manis dengan kerap boleh meningkatkan risiko gigi berlubang. Minum air kosong dan berus gigi untuk menjaga gigi.","shake"]
+};
+const el=id=>document.getElementById(id);
+const initialProgress=()=>({foods:[],quiz:[],tasks:{}});
+let progress=initialProgress();
+try{const d=JSON.parse(localStorage.getItem("misiMakananV2")||"null");if(d&&Array.isArray(d.foods)&&Array.isArray(d.quiz)&&d.tasks)progress=d}catch{}
+function save(){try{localStorage.setItem("misiMakananV2",JSON.stringify(progress))}catch{}el("allStars").textContent=progress.foods.length+progress.quiz.length;}
+let sound=true,voiceFile=null;const narratorFile=""; // Selepas rakaman dimuat naik, letakkan contohnya "audio/narasi.mp3".
+function stopAudio(){if("speechSynthesis" in window)window.speechSynthesis.cancel();if(voiceFile){voiceFile.pause();voiceFile=null}}
+function say(message){if(!sound||!("speechSynthesis" in window))return;stopAudio();const u=new SpeechSynthesisUtterance(message);u.lang="ms-MY";u.rate=.86;const voices=speechSynthesis.getVoices();const ms=voices.find(v=>/^ms[-_]/i.test(v.lang));if(ms)u.voice=ms;window.speechSynthesis.speak(u)}
+function toggleSound(){sound=!sound;el("soundToggle").textContent=sound?"🔊":"🔇";el("soundToggle").setAttribute("aria-pressed",sound);el("soundToggle").setAttribute("aria-label",sound?"Matikan suara":"Hidupkan suara");if(!sound)stopAudio()}
+function playIntro(){if(!sound)return;stopAudio();const words="Hai kawan-kawan! Saya Wira Tembikai. Mari kenali makanan, kumpul bintang dan bermain bersama ibu atau ayah!";if(narratorFile){voiceFile=new Audio(narratorFile);voiceFile.play().catch(()=>say(words))}else say(words)}
+function show(id){stopAudio();document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));window.scrollTo({top:0,behavior:"auto"});if(id==="parents")renderTasks();}
+let selectedFood=foods[0];
+function readFood(){say(selectedFood.name+". "+selectedFood.fact)}
+function selectFood(f){selectedFood=f;el("detailEmoji").textContent=f.emoji;el("detailName").textContent=f.name;el("detailText").textContent=f.fact;readFood()}
+foods.forEach(f=>{const b=document.createElement("button");b.className="food";const icon=document.createElement("span");icon.className="emoji";icon.textContent=f.emoji;const name=document.createElement("span");name.textContent=f.name;b.append(icon,name);b.onclick=()=>selectFood(f);el("foodGrid").append(b)});
+let order=[],sortIndex=0,sortScore=0,sortAnswered=false,sortDone=false;
+function shuffle(list){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function resetSort(){order=shuffle(foods);sortIndex=0;sortScore=0;sortAnswered=false;sortDone=false;el("sortStars").textContent=0;renderSort()}
+function renderSort(){sortAnswered=false;el("sortCount").textContent="Makanan "+(sortIndex+1)+" daripada 8";el("sortTrack").style.width=(sortIndex/8*100)+"%";el("sortFood").textContent=order[sortIndex].emoji;el("sortFood").setAttribute("aria-label",order[sortIndex].name);el("sortFood").draggable=true;el("sortName").textContent=order[sortIndex].name;el("sortFeedback").textContent="Pilih kotak yang sesuai.";el("sortNext").classList.add("hidden");el("bins").classList.remove("hidden");el("sortListen").classList.remove("hidden");[el("goodBin"),el("limitBin")].forEach(b=>{b.disabled=false;b.classList.remove("good")})}
+function sortAnswer(type){if(sortAnswered||sortDone)return;const f=order[sortIndex];if(type!==f.type){el("sortFeedback").textContent="Bagus mencuba! Cuba kotak yang satu lagi.";say("Bagus mencuba. Cuba sekali lagi.");return}sortAnswered=true;sortScore++;if(!progress.foods.includes(f.id))progress.foods.push(f.id);save();el("sortStars").textContent=sortScore;el("sortTrack").style.width=(sortScore/8*100)+"%";el("sortFeedback").textContent="⭐ Syabas! "+f.fact;el(type==="healthy"?"goodBin":"limitBin").classList.add("good");[el("goodBin"),el("limitBin")].forEach(b=>b.disabled=true);el("sortFood").classList.remove("pop");void el("sortFood").offsetWidth;el("sortFood").classList.add("pop");el("sortNext").classList.remove("hidden");el("sortNext").textContent=sortIndex===7?"Lihat ganjaran 🏆":"Seterusnya ➜";say("Syabas! "+f.fact)}
+function nextSort(){if(!sortAnswered||sortDone)return;if(sortIndex===7){sortDone=true;el("sortFood").textContent="🏆";el("sortFood").draggable=false;el("sortName").textContent="Tahniah, Wira Makanan!";el("sortCount").textContent="Misi selesai";el("sortListen").classList.add("hidden");el("bins").classList.add("hidden");el("sortNext").classList.add("hidden");el("sortFeedback").textContent="Kamu berjaya mengelaskan semua 8 makanan! ⭐⭐⭐";say("Tahniah! Kamu berjaya mengelaskan semua lapan makanan.");return}sortIndex++;renderSort()}
+el("sortFood").addEventListener("dragstart",e=>{if(sortAnswered||sortDone){e.preventDefault();return}e.dataTransfer.setData("text/plain","food")});
+function dropFood(e,type){e.preventDefault();if(e.dataTransfer.getData("text/plain")==="food")sortAnswer(type)}
+function showEffect(key){const e=effects[key];el("effectArt").textContent=e[0];el("effectTitle").textContent=e[1];el("effectText").textContent=e[2];el("effectArt").className="big";void el("effectArt").offsetWidth;el("effectArt").classList.add(e[3]);say(e[2])}
+function pyramid(index){const a=pyramidData[index];el("pyramidArt").textContent=a[0];el("pyramidTitle").textContent=a[1];el("pyramidText").textContent=a[2];document.querySelectorAll(".tier").forEach((b)=>b.classList.toggle("selected",b.id==="tier"+index));say(a[1]+". "+a[2])}
+let qIndex=0,qScore=0,qAnswered=false,qDone=false;
+function resetQuiz(){qIndex=0;qScore=0;qAnswered=false;qDone=false;el("quizStars").textContent=0;renderQuiz()}
+function renderQuiz(){qAnswered=false;const q=questions[qIndex];el("quizCount").textContent="Soalan "+(qIndex+1)+" daripada "+questions.length;el("quizTrack").style.width=(qIndex/questions.length*100)+"%";el("quizArt").textContent=q.art;el("quizQuestion").textContent=q.question;el("quizOptions").replaceChildren();q.options.forEach((o,i)=>{const b=document.createElement("button");b.className="quiz-choice";b.textContent=o;b.onclick=()=>quizAnswer(i,b);el("quizOptions").append(b)});el("quizListen").classList.remove("hidden");el("quizFeedback").textContent="Pilih satu jawapan.";el("quizNext").classList.add("hidden")}
+function quizAnswer(i,b){if(qAnswered||qDone)return;const q=questions[qIndex];if(i!==q.correct){el("quizFeedback").textContent="Hampir! Cuba sekali lagi.";say("Cuba sekali lagi, ya!");return}qAnswered=true;qScore++;if(!progress.quiz.includes(qIndex))progress.quiz.push(qIndex);save();el("quizStars").textContent=qScore;el("quizTrack").style.width=(qScore/questions.length*100)+"%";b.classList.add("correct");el("quizOptions").querySelectorAll("button").forEach(o=>o.disabled=true);el("quizFeedback").textContent="⭐ Betul! "+q.why;el("quizNext").classList.remove("hidden");el("quizNext").textContent=qIndex===questions.length-1?"Lihat ganjaran 🏆":"Seterusnya ➜";say("Betul! "+q.why)}
+function nextQuiz(){if(!qAnswered||qDone)return;if(qIndex===questions.length-1){qDone=true;el("quizCount").textContent="Kuiz selesai";el("quizArt").textContent="🏆";el("quizQuestion").textContent="Hebat! Kamu Wira Makanan!";el("quizOptions").replaceChildren();el("quizListen").classList.add("hidden");el("quizNext").classList.add("hidden");el("quizFeedback").textContent="Kamu mendapat 4 bintang! ⭐⭐⭐⭐";say("Tahniah, kamu mendapat empat bintang!");return}qIndex++;renderQuiz()}
+function renderTasks(){const tasks=[...document.querySelectorAll("[data-task]")];tasks.forEach(c=>c.checked=!!progress.tasks[c.dataset.task]);el("parentProgress").textContent=tasks.filter(c=>c.checked).length+" daripada 5 selesai."}
+document.querySelectorAll("[data-task]").forEach(c=>c.addEventListener("change",()=>{progress.tasks[c.dataset.task]=c.checked;save();renderTasks()}));
+function resetProgress(){if(!confirm("Padam semua bintang dan tanda semak pada peranti ini?"))return;progress=initialProgress();save();resetSort();resetQuiz();renderTasks()}
+el("soundToggle").setAttribute("aria-label","Matikan suara");
+resetSort();resetQuiz();renderTasks();save();
 </script>
-
 </body>
 </html>
