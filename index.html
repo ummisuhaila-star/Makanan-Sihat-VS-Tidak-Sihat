@@ -105,7 +105,7 @@ const initialProgress=()=>({foods:[],quiz:[],tasks:{}});
 let progress=initialProgress();
 try{const d=JSON.parse(localStorage.getItem("misiMakananV2")||"null");if(d&&Array.isArray(d.foods)&&Array.isArray(d.quiz)&&d.tasks)progress=d}catch{}
 function save(){try{localStorage.setItem("misiMakananV2",JSON.stringify(progress))}catch{}el("allStars").textContent=progress.foods.length+progress.quiz.length;}
-let sound=true,voiceFile=null;const narratorFile=""; // Selepas rakaman dimuat naik, letakkan contohnya "audio/narasi.mp3".
+let sound=true,voiceFile=null;const narratorFile="narasi.mp3"; // Selepas rakaman dimuat naik, letakkan contohnya "audio/narasi.mp3".
 function stopAudio(){if("speechSynthesis" in window)window.speechSynthesis.cancel();if(voiceFile){voiceFile.pause();voiceFile=null}}
 function say(message){if(!sound||!("speechSynthesis" in window))return;stopAudio();const u=new SpeechSynthesisUtterance(message);u.lang="ms-MY";u.rate=.86;const voices=speechSynthesis.getVoices();const ms=voices.find(v=>/^ms[-_]/i.test(v.lang));if(ms)u.voice=ms;window.speechSynthesis.speak(u)}
 function toggleSound(){sound=!sound;el("soundToggle").textContent=sound?"🔊":"🔇";el("soundToggle").setAttribute("aria-pressed",sound);el("soundToggle").setAttribute("aria-label",sound?"Matikan suara":"Hidupkan suara");if(!sound)stopAudio()}
