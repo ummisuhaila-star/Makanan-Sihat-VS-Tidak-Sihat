@@ -28,7 +28,7 @@ main{max-width:1120px;margin:auto;padding:24px 18px 45px}.view{display:none;anim
 <header><nav class="nav" aria-label="Navigasi utama"><button class="brand" onclick="show('home')"><span class="brand-mark">🍉</span><span>Misi Makanan Sihat</span></button><div class="navlinks"><button class="pill" onclick="show('home')">🏠 Utama</button><button class="pill" id="soundToggle" aria-pressed="true" onclick="toggleSound()">🔊</button><span class="star-counter" aria-live="polite">⭐ <span id="allStars">0</span></span></div></nav></header>
 <main>
 <section class="view active" id="home">
- <div class="hero"><div class="hero-copy"><span class="kicker">🌈 Belajar bersama keluarga</span><h1>Makanan Sihat<br>dan Tidak Sihat</h1><p>Hai, kawan-kawan! Saya <b>Wira Tembikai</b>. Mari bermain, meneroka makanan dan belajar pilihan yang membantu badan kita membesar.</p><div class="actions"><button class="button" onclick="show('learn')">Mula belajar ➜</button><button class="button secondary" onclick="playIntro()">🔊 Dengar cerita</button></div></div><div class="scene" aria-hidden="true"><div class="cloud">☁</div><div class="sunshine"></div><div class="hill"></div><div class="mascot"><div class="face">🍉</div><div class="face-detail">• ◡ •</div></div><div class="bubble">Hai! 👋</div><div class="food-float float1">🥕</div><div class="food-float float2">🌽</div><div class="food-float float3">🍇</div></div></div>
+ <div class="hero"><div class="hero-copy"><span class="kicker">🌈 Belajar bersama keluarga</span><h1>Makanan Sihat<br>dan Tidak Sihat</h1><p>Hai, kawan-kawan! Saya <b>Wira Tembikai</b>. Mari bermain, meneroka makanan dan belajar pilihan yang membantu badan kita membesar.</p><div class="actions"><button class="button" onclick="show('learn')">Mula belajar ➜</button><button class="button secondary" onclick="playIntro()">🔊 Dengar cerita</button><button class="button sun" id="wiraAudioButton" aria-pressed="false" onclick="playWira()">🍉 Kenali Wira Tembikai</button></div></div><div class="scene" aria-hidden="true"><div class="cloud">☁</div><div class="sunshine"></div><div class="hill"></div><div class="mascot"><div class="face">🍉</div><div class="face-detail">• ◡ •</div></div><div class="bubble">Hai! 👋</div><div class="food-float float1">🥕</div><div class="food-float float2">🌽</div><div class="food-float float3">🍇</div></div></div>
  <div class="module-head"><h2>Pilih misi kamu!</h2><p>Sentuh mana-mana aktiviti untuk bermula.</p></div>
  <div class="module-grid">
   <button class="module green" onclick="show('learn')"><span class="art">🍎🍇</span><span><strong>Kenali makanan</strong><small>Dengar nama dan fakta 8 makanan.</small></span><span class="go">➜</span></button>
@@ -71,7 +71,7 @@ main{max-width:1120px;margin:auto;padding:24px 18px 45px}.view{display:none;anim
  <div class="notice"><b>Pendekatan positif:</b> Jangan paksa anak makan atau mengaitkan makanan dengan berat badan. Pujian diberikan untuk usaha dan pembelajaran. Untuk burger, kandungan dan kaedah penyediaan menentukan khasiat; permainan ini menggambarkan burger makanan segera biasa.</div><div class="nextrow"><button class="button secondary" onclick="resetProgress()">Padam kemajuan pada peranti ini</button></div></div>
 </section>
 </main>
-<footer>🌱 Belajar, bermain dan meneroka bersama keluarga.<br><small>Makanan Sihat dan Tidak Sihat · Pembelajaran awal kanak-kanak 4–6 tahun</small></footer>
+<footer>🌱 Belajar, bermain dan meneroka bersama keluarga.<br><small>Makanan Sihat dan Tidak Sihat · Pembelajaran awal kanak-kanak 4–6 tahun</small><br><small>Audio Wira Tembikai — <a href="https://elevenlabs.io/" target="_blank" rel="noopener">elevenlabs.io</a></small></footer>
 <script>
 "use strict";
 const foods=[
@@ -106,7 +106,8 @@ let progress=initialProgress();
 try{const d=JSON.parse(localStorage.getItem("misiMakananV2")||"null");if(d&&Array.isArray(d.foods)&&Array.isArray(d.quiz)&&d.tasks)progress=d}catch{}
 function save(){try{localStorage.setItem("misiMakananV2",JSON.stringify(progress))}catch{}el("allStars").textContent=progress.foods.length+progress.quiz.length;}
 let sound=true,voiceFile=null;const narratorFile="pembukaan.mp3"; // Selepas rakaman dimuat naik, letakkan contohnya "audio/narasi.mp3".
-function stopAudio(){if("speechSynthesis" in window)window.speechSynthesis.cancel();if(voiceFile){voiceFile.pause();voiceFile=null}}
+function resetWiraButton(){const b=el("wiraAudioButton");if(b){b.textContent="🍉 Kenali Wira Tembikai";b.setAttribute("aria-pressed","false")}}
+function stopAudio(){if("speechSynthesis" in window)window.speechSynthesis.cancel();if(voiceFile){voiceFile.pause();voiceFile=null}resetWiraButton()}
 
 function say(message) {
   if (!sound || !("speechSynthesis" in window)) return;
@@ -136,6 +137,26 @@ function say(message) {
 }
 function toggleSound(){sound=!sound;el("soundToggle").textContent=sound?"🔊":"🔇";el("soundToggle").setAttribute("aria-pressed",sound);el("soundToggle").setAttribute("aria-label",sound?"Matikan suara":"Hidupkan suara");if(!sound)stopAudio()}
 function playIntro(){if(!sound)return;stopAudio();const words="Hai kawan-kawan! Saya Wira Tembikai. Mari kenali makanan, kumpul bintang dan bermain bersama ibu atau ayah!";if(narratorFile){voiceFile=new Audio(narratorFile);voiceFile.play().catch(()=>say(words))}else say(words)}
+function playWira(){
+  const button=el("wiraAudioButton");
+  if(!sound){alert("Hidupkan suara menggunakan butang pembesar suara di atas dahulu.");return}
+  if(button.getAttribute("aria-pressed")==="true"){stopAudio();return}
+  stopAudio();
+  const clip=new Audio("wira.mp3");
+  voiceFile=clip;
+  button.textContent="⏹ Hentikan suara Wira";
+  button.setAttribute("aria-pressed","true");
+  let failed=false;
+  function handleError(){
+    if(failed||voiceFile!==clip)return;
+    failed=true;
+    stopAudio();
+    alert("Audio Wira Tembikai belum dapat dimainkan. Sila cuba lagi seketika.");
+  }
+  clip.addEventListener("ended",()=>{if(voiceFile===clip){voiceFile=null;resetWiraButton()}},{once:true});
+  clip.addEventListener("error",handleError,{once:true});
+  clip.play().catch(handleError);
+}
 function show(id){stopAudio();document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));window.scrollTo({top:0,behavior:"auto"});if(id==="parents")renderTasks();}
 let selectedFood=foods[0];
 function readFood(){say(selectedFood.name+". "+selectedFood.fact)}
