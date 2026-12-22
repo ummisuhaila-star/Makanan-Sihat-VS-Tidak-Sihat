@@ -107,7 +107,20 @@ try{const d=JSON.parse(localStorage.getItem("misiMakananV2")||"null");if(d&&Arra
 function save(){try{localStorage.setItem("misiMakananV2",JSON.stringify(progress))}catch{}el("allStars").textContent=progress.foods.length+progress.quiz.length;}
 let sound=true,voiceFile=null;const narratorFile="pembukaan.mp3"; // Selepas rakaman dimuat naik, letakkan contohnya "audio/narasi.mp3".
 function resetWiraButton(){const b=el("wiraAudioButton");if(b){b.textContent="🍉 Kenali Wira Tembikai";b.setAttribute("aria-pressed","false")}}
-function stopAudio()
+
+function stopAudio() {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  if (voiceFile) {
+    voiceFile.pause();
+    voiceFile = null;
+  }
+
+  resetWiraButton();
+}
+
 const feedbackAudio = {
   correct: "Pujian (Betul).mp3",
   retry: "Galakan.mp3"
