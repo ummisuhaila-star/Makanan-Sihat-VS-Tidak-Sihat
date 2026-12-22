@@ -121,11 +121,13 @@ function stopAudio() {
   resetWiraButton();
 }
 
+
 const feedbackAudio = {
   correct: "Pujian (Betul).mp3",
-  retry: "Galakan.mp3"
+  retry: "Galakan.mp3",
+  healthyFood: "Makanan Berkhasiat.mp3",
+  unhealthyFood: "Makanan Tidak Berkhasiat.mp3"
 };
-
 function playFeedbackAudio(kind) {
   if (!sound) return;
 
@@ -296,7 +298,22 @@ function sortAnswer(type) {
 function nextSort(){if(!sortAnswered||sortDone)return;if(sortIndex===7){sortDone=true;el("sortFood").textContent="🏆";el("sortFood").draggable=false;el("sortName").textContent="Tahniah, Wira Makanan!";el("sortCount").textContent="Misi selesai";el("sortListen").classList.add("hidden");el("bins").classList.add("hidden");el("sortNext").classList.add("hidden");el("sortFeedback").textContent="Kamu berjaya mengelaskan semua 8 makanan! ⭐⭐⭐";say("Tahniah! Kamu berjaya mengelaskan semua lapan makanan.");return}sortIndex++;renderSort()}
 el("sortFood").addEventListener("dragstart",e=>{if(sortAnswered||sortDone){e.preventDefault();return}e.dataTransfer.setData("text/plain","food")});
 function dropFood(e,type){e.preventDefault();if(e.dataTransfer.getData("text/plain")==="food")sortAnswer(type)}
-function showEffect(key){const e=effects[key];el("effectArt").textContent=e[0];el("effectTitle").textContent=e[1];el("effectText").textContent=e[2];el("effectArt").className="big";void el("effectArt").offsetWidth;el("effectArt").classList.add(e[3]);say(e[2])}
+
+function showEffect(key) {
+  const e = effects[key];
+
+  el("effectArt").textContent = e[0];
+  el("effectTitle").textContent = e[1];
+  el("effectText").textContent = e[2];
+
+  el("effectArt").className = "big";
+  void el("effectArt").offsetWidth;
+  el("effectArt").classList.add(e[3]);
+
+  playFeedbackAudio(
+    key === "energy" ? "healthyFood" : "unhealthyFood"
+  );
+}
 function pyramid(index){const a=pyramidData[index];el("pyramidArt").textContent=a[0];el("pyramidTitle").textContent=a[1];el("pyramidText").textContent=a[2];document.querySelectorAll(".tier").forEach((b)=>b.classList.toggle("selected",b.id==="tier"+index));say(a[1]+". "+a[2])}
 let qIndex=0,qScore=0,qAnswered=false,qDone=false;
 function resetQuiz(){qIndex=0;qScore=0;qAnswered=false;qDone=false;el("quizStars").textContent=0;renderQuiz()}
