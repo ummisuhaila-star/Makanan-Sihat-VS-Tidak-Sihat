@@ -145,45 +145,6 @@ function playFoodAudio(food) {
     console.warn("Audio playback gagal:", error);
   });
 }
-
-
-const foodAudio = {
-  watermelon: "Tembikai.mp3",
-  corn: "Jagung.mp3",
-  carrot: "Lobak merah.mp3",
-  grape: "Anggur.mp3",
-  burger: "Burger.mp3",
-  icecream: "Aiskrim.mp3",
-  candy: "Gula-gula.mp3",
-  cola: "Coca-cola.mp3"
-};
-
-function playFoodAudio(food) {
-  if (!sound || !food || !foodAudio[food.id]) return;
-
-  stopAudio();
-
-  const clip = new Audio(foodAudio[food.id]);
-  voiceFile = clip;
-
-  clip.addEventListener("ended", () => {
-    if (voiceFile === clip) {
-      voiceFile = null;
-    }
-  }, { once: true });
-
-  clip.addEventListener("error", () => {
-    if (voiceFile === clip) {
-      voiceFile = null;
-    }
-    console.warn("Audio tidak dapat dimainkan:", foodAudio[food.id]);
-  }, { once: true });
-
-  clip.play().catch(error => {
-    console.warn("Audio playback gagal:", error);
-  });
-}
-
 function say(message) {
   if (!sound) return;
 
