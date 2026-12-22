@@ -109,31 +109,110 @@ let sound=true,voiceFile=null;const narratorFile="pembukaan.mp3"; // Selepas rak
 function resetWiraButton(){const b=el("wiraAudioButton");if(b){b.textContent="🍉 Kenali Wira Tembikai";b.setAttribute("aria-pressed","false")}}
 function stopAudio(){if("speechSynthesis" in window)window.speechSynthesis.cancel();if(voiceFile){voiceFile.pause();voiceFile=null}resetWiraButton()}
 
-function say(message) {
-  if (!sound || !("speechSynthesis" in window)) return;
+const foodAudio = {
+  watermelon: "Tembikai.mp3",
+  corn: "Jagung.mp3",
+  carrot: "Lobak merah.mp3",
+  grape: "Anggur.mp3",
+  burger: "Burger.mp3",
+  icecream: "Aiskrim.mp3",
+  candy: "Gula-gula.mp3",
+  cola: "Coca-cola.mp3"
+};
+
+function playFoodAudio(food) {
+  if (!sound || !food || !foodAudio[food.id]) return;
 
   stopAudio();
 
-  let text = message.replace(/Coca-Cola/gi, "Koka Kola");
+  const clip = new Audio(foodAudio[food.id]);
+  voiceFile = clip;
 
-  const voices = window.speechSynthesis.getVoices();
+  clip.addEventListener("ended", () => {
+    if (voiceFile === clip) {
+      voiceFile = null;
+    }
+  }, { once: true });
 
-  const malayVoice =
-    voices.find(v => v.lang.toLowerCase() === "ms-my") ||
-    voices.find(v => /^ms([-_]|$)/i.test(v.lang)) ||
-    voices.find(v => /malay|melayu/i.test(v.name));
+  clip.addEventListener("error", () => {
+    if (voiceFile === clip) {
+      voiceFile = null;
+    }
+    console.warn("Audio tidak dapat dimainkan:", foodAudio[food.id]);
+  }, { once: true });
 
-  const u = new SpeechSynthesisUtterance(text);
+  clip.play().catch(error => {
+    console.warn("Audio playback gagal:", error);
+  });
+}
 
-  u.lang = "ms-MY";
-  u.rate = 0.8;
-  u.pitch = 1.1;
 
-  if (malayVoice) {
-    u.voice = malayVoice;
+const foodAudio = {
+  watermelon: "Tembikai.mp3",
+  corn: "Jagung.mp3",
+  carrot: "Lobak merah.mp3",
+  grape: "Anggur.mp3",
+  burger: "Burger.mp3",
+  icecream: "Aiskrim.mp3",
+  candy: "Gula-gula.mp3",
+  cola: "Coca-cola.mp3"
+};
+
+function playFoodAudio(food) {
+  if (!sound || !food || !foodAudio[food.id]) return;
+
+  stopAudio();
+
+  const clip = new Audio(foodAudio[food.id]);
+  voiceFile = clip;
+
+  clip.addEventListener("ended", () => {
+    if (voiceFile === clip) {
+      voiceFile = null;
+    }
+  }, { once: true });
+
+  clip.addEventListener("error", () => {
+    if (voiceFile === clip) {
+      voiceFile = null;
+    }
+    console.warn("Audio tidak dapat dimainkan:", foodAudio[food.id]);
+  }, { once: true });
+
+  clip.play().catch(error => {
+    console.warn("Audio playback gagal:", error);
+  });
+}
+
+function say(message) {
+  if (!sound) return;
+
+  const text = String(message || "").toLowerCase();
+
+  const selected = foods.find(food =>
+    text.includes(food.name.toLowerCase())
+  );
+
+  if (selected) {
+    playFoodAudio(selected);
+    return;
   }
 
-  window.speechSynthesis.speak(u);
+  // Kekalkan suara asal untuk penerangan
+  // yang belum mempunyai fail MP3 khusus.
+  if (!("speechSynthesis" in window)) return;
+
+  stopAudio();
+
+  const speech = new SpeechSynthesisUtterance(
+    message.replace(/Coca-Cola/gi, "Koka Kola")
+  );
+
+  speech.lang = "ms-MY";
+  speech.rate = 0.8;
+  speech.pitch = 1.1;
+
+  window.speechSynthesis.speak(speech);
 }
 function toggleSound(){sound=!sound;el("soundToggle").textContent=sound?"🔊":"🔇";el("soundToggle").setAttribute("aria-pressed",sound);el("soundToggle").setAttribute("aria-label",sound?"Matikan suara":"Hidupkan suara");if(!sound)stopAudio()}
 function playIntro(){if(!sound)return;stopAudio();const words="Hai kawan-kawan! Saya Wira Tembikai. Mari kenali makanan, kumpul bintang dan bermain bersama ibu atau ayah!";if(narratorFile){voiceFile=new Audio(narratorFile);voiceFile.play().catch(()=>say(words))}else say(words)}
