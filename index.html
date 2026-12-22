@@ -314,8 +314,19 @@ function showEffect(key) {
     key === "energy" ? "healthyFood" : "unhealthyFood"
   );
 }
-function pyramid(index){const a=pyramidData[index];el("pyramidArt").textContent=a[0];el("pyramidTitle").textContent=a[1];el("pyramidText").textContent=a[2];document.querySelectorAll(".tier").forEach((b)=>b.classList.toggle("selected",b.id==="tier"+index));say(a[1]+". "+a[2])}
-let qIndex=0,qScore=0,qAnswered=false,qDone=false;
+function pyramid(index){
+  const a = pyramidData[index];
+
+  el("pyramidArt").textContent = a[0];
+  el("pyramidTitle").textContent = a[1];
+  el("pyramidText").textContent = a[2];
+
+  document.querySelectorAll(".tier").forEach((b) =>
+    b.classList.toggle("selected", b.id === "tier" + index)
+  );
+
+  // Audio ElevenLabs akan dimainkan di sini.
+}let qIndex=0,qScore=0,qAnswered=false,qDone=false;
 function resetQuiz(){qIndex=0;qScore=0;qAnswered=false;qDone=false;el("quizStars").textContent=0;renderQuiz()}
 function renderQuiz(){qAnswered=false;const q=questions[qIndex];el("quizCount").textContent="Soalan "+(qIndex+1)+" daripada "+questions.length;el("quizTrack").style.width=(qIndex/questions.length*100)+"%";el("quizArt").textContent=q.art;el("quizQuestion").textContent=q.question;el("quizOptions").replaceChildren();q.options.forEach((o,i)=>{const b=document.createElement("button");b.className="quiz-choice";b.textContent=o;b.onclick=()=>quizAnswer(i,b);el("quizOptions").append(b)});el("quizListen").classList.remove("hidden");el("quizFeedback").textContent="Pilih satu jawapan.";el("quizNext").classList.add("hidden")}
 
